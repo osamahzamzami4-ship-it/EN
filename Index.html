@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة أسئلة عن الأحرف الإنجليزية</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f0f0;
+            margin-top: 50px;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: auto;
+        }
+        h1 {
+            color: #333;
+        }
+        p {
+            font-size: 18px;
+            color: #555;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+        }
+        #trueBtn {
+            background-color: #4CAF50; /* أخضر */
+        }
+        #falseBtn {
+            background-color: #f44336; /* أحمر */
+        }
+        #result {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>لعبة أسئلة عن الأحرف الإنجليزية</h1>
+    <p id="questionText">سيتم عرض السؤال هنا...</p>
+    <button id="trueBtn">صحيح</button>
+    <button id="falseBtn">خطأ</button>
+    <p id="result"></p>
+    <p id="score">النقاط: 0 / 0</p>
+</div>
+
+<script>
+    // قائمة الأسئلة
+    const questions = [
+        { text: "الحرف 'A' هو أول حرف في الأبجدية الإنجليزية.", answer: true },
+        { text: "الحرف 'Z' هو آخر حرف في الأبجدية الإنجليزية.", answer: true },
+        { text: "الحرف 'C' يأتي قبل 'B' في الأبجدية.", answer: false },
+        { text: "الحرف 'E' هو حرف علة (vowel).", answer: true },
+        { text: "الحرف 'X' يأتي بعد الحرف 'Y'.", answer: false },
+        { text: "الحرف 'S' هو حرف ساكن (consonant).", answer: true },
+        { text: "الحرف 'K' هو حرف علة.", answer: false },
+        { text: "الكلمة 'cat' تبدأ بحرف 'c'.", answer: true }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    const questionTextElement = document.getElementById('questionText');
+    const resultElement = document.getElementById('result');
+    const scoreElement = document.getElementById('score');
+    const trueBtn = document.getElementById('trueBtn');
+    const falseBtn = document.getElementById('falseBtn');
+
+    // عرض السؤال الأول
+    function showQuestion() {
+        if (currentQuestionIndex < questions.length) {
+            questionTextElement.textContent = questions[currentQuestionIndex].text;
+            resultElement.textContent = ""; // مسح نتيجة السؤال السابق
+        } else {
+            // عرض النتيجة النهائية
+            questionTextElement.textContent = "انتهت اللعبة! 🏁";
+            resultElement.textContent = `نقاطك النهائية: ${score} من ${questions.length}`;
+            trueBtn.style.display = 'none';
+            falseBtn.style.display = 'none';
+        }
+    }
+
+    // التحقق من الإجابة
+    function checkAnswer(userAnswer) {
+        const correctAnswer = questions[currentQuestionIndex].answer;
+        if (userAnswer === correctAnswer) {
+            resultElement.textContent = "صحيح! 🎉";
+            resultElement.style.color = "#4CAF50";
+            score++;
+        } else {
+            resultElement.textContent = "خطأ! 😢";
+            resultElement.style.color = "#f44336";
+        }
+        
+        // تحديث النقاط وعرض السؤال التالي بعد فترة قصيرة
+        scoreElement.textContent = `النقاط: ${score} / ${questions.length}`;
+        currentQuestionIndex++;
+        setTimeout(showQuestion, 1500);
+    }
+
+    // ربط الأزرار بالوظائف
+    trueBtn.addEventListener('click', () => checkAnswer(true));
+    falseBtn.addEventListener('click', () => checkAnswer(false));
+
+    // بدء اللعبة
+    showQuestion();
+</script>
+
+</body>
+</html>
